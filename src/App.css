@@ -1,38 +1,276 @@
-.App {
-  text-align: center;
+/* ═══════════════════════════════════════════════════════════
+   VEIL — Clean, Warm, Premium. Timeless design.
+   ═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:            #FAFAF8;
+  --bg2:           #FFFFFF;
+  --bg3:           #F2F0EC;
+  --surface:       rgba(0,0,0,0.04);
+  --surface2:      rgba(0,0,0,0.07);
+  --border:        rgba(0,0,0,0.08);
+  --border2:       rgba(0,0,0,0.13);
+  --text:          #1C1917;
+  --text2:         #57534E;
+  --text3:         #A8A29E;
+  --accent:        #B85C38;
+  --accent-light:  #D4714A;
+  --accent-bg:     rgba(184,92,56,0.08);
+  --accent-border: rgba(184,92,56,0.20);
+  --accent-soft:   #FDF5F2;
+  --sent-bg:       #B85C38;
+  --recv-bg:       #FFFFFF;
+  --recv-text:     #1C1917;
+  --green:         #16A34A;
+  --danger:        #DC2626;
+  --nav-bg:        rgba(250,250,248,0.95);
+  --nav-h:         66px;
+  --shadow-xs:     0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm:     0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow:        0 10px 15px rgba(0,0,0,0.07), 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-lg:     0 20px 25px rgba(0,0,0,0.09), 0 10px 10px rgba(0,0,0,0.04);
+  --shadow-xl:     0 25px 50px rgba(0,0,0,0.15);
+  --radius:        14px;
+  --radius-sm:     10px;
+  --radius-lg:     20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+[data-theme="dark"] {
+  --bg:            #17120E;
+  --bg2:           #1F1915;
+  --bg3:           #2A231C;
+  --surface:       rgba(255,255,255,0.05);
+  --surface2:      rgba(255,255,255,0.09);
+  --border:        rgba(255,255,255,0.08);
+  --border2:       rgba(255,255,255,0.14);
+  --text:          #F5F0EB;
+  --text2:         rgba(245,240,235,0.60);
+  --text3:         rgba(245,240,235,0.35);
+  --recv-bg:       #2A231C;
+  --recv-text:     #F5F0EB;
+  --accent-bg:     rgba(184,92,56,0.15);
+  --accent-soft:   rgba(184,92,56,0.12);
+  --accent-border: rgba(184,92,56,0.25);
+  --nav-bg:        rgba(23,18,14,0.96);
+  --shadow-xs:     0 1px 3px rgba(0,0,0,0.4);
+  --shadow-sm:     0 4px 6px rgba(0,0,0,0.45);
+  --shadow:        0 10px 15px rgba(0,0,0,0.5);
+  --shadow-lg:     0 20px 25px rgba(0,0,0,0.6);
+  --shadow-xl:     0 25px 50px rgba(0,0,0,0.7);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* ── Reset ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0; padding: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent pinch-zoom globally */
+  touch-action: pan-x pan-y;
+}
+
+/* ── Viewport — lock to device screen, no zoom ─────── */
+html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-size: 16px;
+}
+
+/* Full screen by default — every device fills 100% */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100dvh;
+  width: 100vw;
+  margin: 0;
+  overflow: hidden;
+  letter-spacing: -0.01em;
+  overscroll-behavior: none;
+  overscroll-behavior-y: contain;
+}
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Desktop only — centered 480px column with dark backdrop */
+@media (min-width: 900px) {
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+  }
+  #root {
+    max-width: 480px;
+    position: relative;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Nav sizing — WhatsApp proportions */
+@media (max-width: 899px) {
+  :root { --nav-h: 72px; }
+  .nav-btn svg, .nav-item svg { width: 26px; height: 26px; }
+  .nav-btn .label, .nav-item .nav-label { font-size: 10px; }
+  .nav-camera-inner, .nav-cam { width: 56px; height: 56px; }
 }
+input, textarea { -webkit-user-select: text; user-select: text; touch-action: auto; }
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
 
-.App-link {
-  color: #61dafb;
+/* ── Loading ───────────────────────────────────────────── */
+.loading {
+  height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg); flex-direction: column; gap: 18px;
 }
+.spinner {
+  width: 28px; height: 28px;
+  border: 2.5px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ── Inputs ────────────────────────────────────────────── */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg2);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+input::placeholder { color: var(--text3); font-weight: 400; }
+textarea {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+  font-weight: 500;
+  resize: none;
+  padding: 0;
+  width: 100%;
+  letter-spacing: -0.01em;
+}
+textarea::placeholder { color: var(--text3); font-weight: 400; }
+
+/* ── Primary button ────────────────────────────────────── */
+button.primary {
+  width: 100%;
+  padding: 15px;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  transition: opacity 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+button.primary:active { transform: scale(0.98); opacity: 0.9; }
+button.primary:disabled { opacity: 0.55; cursor: default; }
+
+/* ── Bottom nav ────────────────────────────────────────── */
+.bottom-nav {
+  display: flex; align-items: center; justify-content: space-around;
+  height: var(--nav-h);
+  background: var(--nav-bg);
+  border-top: 0.5px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; flex: 1; padding: 10px 0;
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-family: inherit;
+  transition: color 0.15s;
+}
+.nav-item.active { color: var(--accent); }
+.nav-item .nav-label { font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.nav-cam {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(184,92,56,0.45);
+  border: none; cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+  flex-shrink: 0;
+}
+.nav-cam:active { transform: scale(0.92); box-shadow: 0 2px 8px rgba(184,92,56,0.3); }
+
+/* nav-btn / nav-camera-btn used by Home.js */
+.nav-btn {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; flex: 1; padding: 10px 0;
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-family: inherit;
+  transition: color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-btn svg { width: 22px; height: 22px; display: block; }
+.nav-btn .label { font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.nav-btn.active { color: var(--accent); }
+.nav-camera-btn {
+  display: flex; align-items: center; justify-content: center;
+  flex: 1; height: 100%; background: none; border: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-camera-inner {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(184,92,56,0.45);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.nav-camera-btn:active .nav-camera-inner { transform: scale(0.92); box-shadow: 0 2px 8px rgba(184,92,56,0.3); }
+
+/* ── Sheet animation ───────────────────────────────────── */
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-anim { animation: slideUp 0.28s cubic-bezier(0.32,0.72,0,1); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.pull-anim { animation: fadeIn 0.2s ease; }
+
+/* ── Chat input file attach fix ────────────────────────── */
+.attach-btn { touch-action: manipulation; }
+
+/* ── Typing dots ───────────────────────────────────────── */
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+.typing-dot:nth-child(1) { animation: typingBounce 1s 0s infinite; }
+.typing-dot:nth-child(2) { animation: typingBounce 1s 0.15s infinite; }
+.typing-dot:nth-child(3) { animation: typingBounce 1s 0.30s infinite; }
+
+/* ── Voice recording ───────────────────────────────────── */
+@keyframes recPulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.4} }
+.rec-ring { animation: recPulse 1.2s ease-in-out infinite; }
